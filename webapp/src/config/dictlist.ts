@@ -561,7 +561,7 @@ export const GROUPED_DICTLIST: GroupedDictListType = {
     listCredits: true,
     language: ["tib"]
   },
-  "sngas_rgyas_chos_gzhung_tshig_mdzod": {
+  "sangs_rgyas_chos_gzhung_tshig_mdzod": {
     label: 'Bod rgya sangs rgyas chos gzhung gi tshig mdzod',
     about: 'Zang Han fo xue ci dian 藏汉佛学词典 = bod rgya sangs rgyas chos gzhung gi tshig mdzod.|(Chinese-Tibetan dictionary of Buddhist Terms).|Author:  Wang Yinuan and ’jam dpal phun tshogs.|Xining: Qinghai min zu chu ban she 民族出版社 / mtsho sngon mi rigs dpe skrun khang (Qinghai Ethnic Publishing House), 1986 (reprint: 1988). 534 pages.|Scan available at archive.org: https://archive.org/details/bdrc-W22164',
     public: true,
