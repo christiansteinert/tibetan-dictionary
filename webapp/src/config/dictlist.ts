@@ -20,6 +20,7 @@ interface BaseDictEntry {
   webOnly?: boolean;
   groupId?: string; // Added by build process for flat entries
   preformattedLinebreaks?: boolean;
+  sentenceStructure?: boolean; // example sentences with [sentence=…] markup (see utils/sentenceStructure)
   scanId?: string;
   scanInfo?: {
     offset: number;
@@ -426,6 +427,7 @@ export const GROUPED_DICTLIST: GroupedDictListType = {
     abbreviations: 'LIM-Valency',
     public: true,
     preformattedLinebreaks: true,
+    sentenceStructure: true,
     listCredits: true,
     language: ["tib", "<->", "en"]
   },

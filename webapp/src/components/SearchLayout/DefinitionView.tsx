@@ -10,6 +10,7 @@ import { useEffect, useRef } from 'react';
 import { useSelector } from 'react-redux';
 import type { RootState } from '@/store/store';
 import { bindTooltips } from '@/utils/tooltip';
+import { useSentenceArcs } from '@/hooks/useSentenceArcs';
 import { Language } from '@/types';
 
 interface Props {
@@ -21,6 +22,7 @@ interface Props {
 export default function DefinitionView({ onTermClick, onScanClick }: Props) {
   const containerRef = useRef<HTMLDivElement>(null);
   const { html: definitionHtml, inlineSections, term: activeTerm, isLoading } = useSelector((s: RootState) => s.search.definition);
+  useSentenceArcs(containerRef, definitionHtml);
 
   /**
    * After HTML is injected, attach click handlers for:

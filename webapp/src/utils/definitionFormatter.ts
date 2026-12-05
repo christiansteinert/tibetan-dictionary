@@ -15,13 +15,14 @@ import { WylieConverter } from './wylieConverter';
 import type { DictListType, DictEntry } from '@/config/dictlist';
 import type { AbbreviationsType, AbbreviationSet } from '@/config/abbreviations';
 import { Language } from '@/types';
+import { extractSentences } from './sentenceStructure';
 
 // Shared converter instances (initialized lazily)
 let wylieConverter: WylieConverter | null = null;
 let sectionCounter = 0;
 
 // ─── Type definitions ────────────────────────────────────────
-interface InlineTibetanSection {
+export interface InlineTibetanSection {
   id: string;
   wylie: string;
   content: string;
@@ -307,8 +308,12 @@ export function formatDefinition(
 ): FormattedDefinition {
   let defStart = "";
   let defEnd = "";
-  let inlineSections = {};
-  
+  let inlineSections: Record<string, InlineTibetanSection> = {};
+
+  // example sentences with structure markup are formatted separately (see sentenceStructure/)
+  const sentences = currentDict.sentenceStructure ? extractSentences(definition) : null;
+  if (sentences) definition = sentences.text;
+
   if (currentDict.mergeLines) {
     definition = definition.replace(/\n/gm, '; ');
     definition = definition.replace(/\\n/gm, '; ');
@@ -373,6 +378,12 @@ export function formatDefinition(
 
   if (abbreviationsData) {
     definition = processAbbreviations(definition, abbreviationsData);
+  }
+
+  if (sentences) {
+    const restored = sentences.restore(definition, useUnicodeTibetan, abbreviationsData);
+    definition = restored.html;
+    Object.assign(inlineSections, restored.sections);
   }
 
   definition = defStart + definition + defEnd;

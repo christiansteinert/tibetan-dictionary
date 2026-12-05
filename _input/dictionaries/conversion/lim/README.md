@@ -48,7 +48,7 @@ Argument patterns:
 • arg2 solo: 27 (Old 3, Classical 18, Contemporary 6)
 …
 Examples:
-• [obl solo] {lus srog la ma bltas dam chos btsal} — verb form {bltas}; obl {lus srog} (Marpa, Classical)
+• [sentence=obl solo [role=obl {lus srog}] {la ma} [role=verb {bltas}] {dam chos btsal}] (Marpa, Classical)
 …
 Related verbs: look — {dmyug} [1], {myul} [2], {'tshol}, …
 ```
@@ -60,10 +60,26 @@ Related verbs: look — {dmyug} [1], {myul} [2], {'tshol}, …
   construction, `:hon` = honorific; `solo` = the only argument expressed.
 - **Examples:** one per frequent pattern (max. 8 patterns, 5 examples per verb), preferring short
   citations (≤ 70 Tibetan characters) and Classical over Old over Contemporary Tibetan, then the
-  corpus' good-example score. After the citation: the verb form used, and the words filling the
-  arguments (as lemmas, e.g. `obl {ston}` for བསྟན་པ). Citations with lacunae or editorial
-  brackets (`[---]`, Old Tibetan) are skipped. The corpus tokenises citations with spaces
-  (`ང འི་`); these are joined to normal orthography (`ངའི་`).
+  corpus' good-example score. Citations with lacunae or editorial brackets (`[---]`, Old Tibetan)
+  are skipped. The corpus tokenises citations with spaces (`ང འི་`); these are joined to normal
+  orthography (`ངའི་`).
+- **Sentence structure markup:** each example is written as
+  `[sentence=PATTERN {plain} [role=ROLE {word}] {plain} … ]`, followed by `(Source, Period)`.
+  `[role=verb {…}]` marks the headword verb, `[role=arg1 {…}]` etc. the words filling its
+  arguments, so the frontend can draw labelled arcs from the verb to its arguments. The text of
+  all `{…}` parts joined with tsheg gives the complete sentence. A marked word includes a
+  following nominalizer of the same corpus token and attached affixes (`[role=arg1 {bram zes}]`).
+  - The corpus gives the word filling each role, not its position, so `lim-convert.py` locates
+    it: exact match, else an inflected form of the verb attested in the corpus (roles filled by
+    verbs – `aux`, `argcl`, … – are given in their dictionary form, e.g. གཏོང་ for བཏང་), else
+    an Old Tibetan spelling variant (aspiration, reversed gigu, prefix letters). Arguments are
+    expected before the verb, `aux`/`aux:lvc`/`aux:redup`/`cop` after it; the nearest match wins.
+  - The corpus bolds the *first* occurrence of the verb form, which is not always the annotated
+    one; later occurrences are tried as well and the one that fits the arguments best is marked.
+  - With `aux:lvc` the headword can be the second verb of a complex predicate, so the
+    `aux:lvc` word (the first verb) then precedes it.
+  - Role words that cannot be located (34 of 5 788) are listed after the sentence as before:
+    `[sentence=…]; arg1 {sa} (Milarepa, Classical)`.
 - **Translations:** The data contains English translations for 4 274 of 33 559 examples. They are
   taken from published translations (e.g. Quintman, *The Life of Milarepa*, Penguin 2010;
   Trungpa, *The Life of Marpa the Translator*, 1982; Frye, *The Sutra of the Wise and the
@@ -86,9 +102,11 @@ and add an entry to `webapp/src/config/dictlist.ts`, e.g.:
   "LIM-Valency": {
     label: 'LIM Verb Valency',
     highlight: '(Senses:|Corpus frequency:|Argument patterns:|Examples:|Related verbs:|Homograph [0-9]+ of)',
-    about: 'A Visual Dictionary of Tibetan Verb Valency (2021), Lexicography in Motion, SOAS University of London (AHRC AH/P004644/1): argument patterns of Tibetan verbs with their frequency in Old, Classical and Contemporary Tibetan, example sentences and senses.|Authors: Ligeia Lugli, Edward Garrett, Christian Faggionato, Samyo Rode, Nikolai Solmsdorf, Ulrich Pagel.|Data: https://doi.org/10.5281/zenodo.5596064 (CC BY 4.0).|Argument labels: arg1 = agent-like argument, arg2 = second argument, argcl = clausal argument, obl = oblique, obl:arg = required oblique, aux = auxiliary, cop = copula, lvc = light-verb construction, solo = only this argument.',
+    about: 'A Visual Dictionary of Tibetan Verb Valency (2021), Lexicography in Motion, SOAS University of London (AHRC AH/P004644/1): argument patterns of Tibetan verbs with their frequency in Old, Classical and Contemporary Tibetan, example sentences and senses.|Authors: Ligeia Lugli, Edward Garrett, Christian Faggionato, Samyo Rode, Nikolai Solmsdorf, Ulrich Pagel.|Data: https://doi.org/10.5281/zenodo.5596064 (CC BY 4.0).',
+    abbreviations: 'LIM-Valency',
     public: true,
     preformattedLinebreaks: true,
+    sentenceStructure: true,
     listCredits: true,
     language: ["tib", "<->", "en"]
   },

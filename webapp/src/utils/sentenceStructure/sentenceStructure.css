@@ -1,0 +1,88 @@
+/* Styles for example sentences with sentence structure (render.ts) and their arcs (arcs.ts) */
+
+:root {
+  --ss-step: 15px;      /* height of each arc level (read by arcs.ts) */
+  --ss-core: #1f6fb2;   /* arg1, arg2, arg3, argcl */
+  --ss-obl: #b8640b;    /* obl, obl:arg, obl:adv */
+  --ss-aux: #7a52b3;    /* aux, aux:lvc, aux:redup, cop */
+  --ss-bg: #fff;        /* outline of the arc labels */
+}
+
+body.dark {
+  --ss-core: #6fb3f0;
+  --ss-obl: #f0a050;
+  --ss-aux: #b69cf0;
+  --ss-bg: #000;
+}
+
+/* colour by role, for the words and their arcs */
+.ss-role, .ss-arc { --ss-color: var(--ss-core); }
+:is(.ss-role, .ss-arc)[data-role^="obl"] { --ss-color: var(--ss-obl); }
+:is(.ss-role, .ss-arc):is([data-role^="aux"], [data-role="cop"]) { --ss-color: var(--ss-aux); }
+
+/* Room for the labels below the words or, once arcs.ts has set --ss-levels, for the arcs above
+   them (half of the extra line height lies above the text) */
+.definition .tib.ss-sentence {   /* .tib: wins over the general line height of Tibetan text */
+  line-height: max(2.4em, 1.9em + 2 * var(--ss-levels, 0) * var(--ss-step));
+}
+
+/* words */
+.ss-role {
+  position: relative;
+  border-bottom: 2px solid var(--ss-color);
+}
+
+.ss-role[data-role="verb"] {
+  border-bottom: none;
+  background: rgba(128, 128, 128, 0.2);
+  border-radius: 3px;
+}
+
+/* label below the word, hidden when an arc carries it */
+.ss-label {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  transform: translateX(-50%);
+  font: 11px/1.3 sans-serif;
+  color: var(--ss-color);
+  white-space: nowrap;
+}
+
+.ss-label.tooltip { border-bottom: none; }
+.ss-has-arc > .ss-label { display: none; }
+
+/* arcs */
+.ss-arcs {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.ss-arc path {
+  fill: none;
+  stroke: var(--ss-color);
+  stroke-width: 1.3;
+}
+
+.ss-arc .ss-head {
+  fill: var(--ss-color);
+  stroke: none;
+}
+
+.ss-arc text {
+  font: 11px sans-serif;
+  fill: var(--ss-color);
+  stroke: var(--ss-bg);
+  stroke-width: 4px;
+  paint-order: stroke;
+  text-anchor: middle;
+  dominant-baseline: middle;
+}
+
+.ss-arc text.tooltip {
+  pointer-events: auto;   /* the layer itself ignores the mouse */
+  cursor: help;
+}

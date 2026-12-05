@@ -168,6 +168,20 @@ def processFolder(uncompressedDb, compressedDb, srcFolder, lang, startDictNr):
 # ---------------------------------------------------------------------------
 # FTS5 virtual table creation (uncompressed database only)
 # ---------------------------------------------------------------------------
+def stripInlineMarkup(text):
+    """Remove inline markup that should not be found by the fulltext search:
+    - [sound:FILE] audio links (the file names are not searchable words)
+    - sentence structure markup of example sentences, keeping the {…} parts: [sentence=PATTERN …]
+      and [role=ROLE {…}] (see stripSentenceMarkup() in webapp/src/utils/sentenceStructure/parse.ts)
+    Runs on the whole entry, so only complete markup constructs are removed and other brackets
+    stay untouched."""
+    if text is None or "[" not in text:
+        return text
+    text = re.sub(r"\[sound:[^\]]*\]", "", text)
+    text = re.sub(r"\[role=[^\s\]]+ (\{[^{}]*\})\]", r"\1", text)
+    return re.sub(r"\[sentence=[^{}\[\]]*? ((?:\{[^{}]*\}\s*)+)\]", r"\1", text)
+
+
 def createFts5Tables(db):
     """Create a single FTS5 external-content virtual table for fulltext search.
 
@@ -185,8 +199,13 @@ def createFts5Tables(db):
         )
     """)
 
-    # Populate the FTS index from the content table
-    db.execute("INSERT INTO DICT_FTS(DICT_FTS) VALUES('rebuild')")
+    # Populate the FTS index from the content table, without inline markup (see stripInlineMarkup),
+    # so that e.g. "sound", "mp3", "role" or "arg1" do not match every entry containing it.
+    db.create_function("strip_inline_markup", 1, stripInlineMarkup, deterministic=True)
+    db.execute("""
+        INSERT INTO DICT_FTS(rowid, term, definition)
+        SELECT rowid, term, strip_inline_markup(definition) FROM DICT
+    """)
     db.execute("INSERT INTO DICT_FTS(DICT_FTS) VALUES('optimize')")
 
     db.commit()
