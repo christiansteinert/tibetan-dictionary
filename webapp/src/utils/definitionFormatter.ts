@@ -256,21 +256,35 @@ function convertInlineTibetanSections(
 
 // ─── Other definition helpers ────────────────────────────────────
 
+// URLs as recognized by htmlEscapeDefinition()
+const URL_PATTERN = /(https?:\/\/[-0-9a-zA-Z\/\.#%_:&;]+)/;
+
 function breakDefinitionIntoSections(definition: string): string {
   if (
     definition.match(/([^0-9]|^)1[\.)]/) &&
     definition.match(/([^0-9]|^)2[\.)]/
     )) {
-    definition = definition.replace(
-      /([^-0-9(])([(]?[1-9][0-9]?[\.)] ?)([^0-9])/mg,
-      '$1\n$2 $3'
-    );
-    definition = definition.replace(
-      /^([(]?[1-9][0-9]?[\.)] ?)([^0-9])/mg,
-      '$1 $2'
-    );
+    // Split off URLs so that a URL ending in a number followed by ')' or '.'
+    // (e.g. "(…/authority/…2c16)") is not torn apart as if "16)" were a section number.
+    // With a capturing group, split() puts the URLs at the odd indexes.
+    definition = definition
+      .split(URL_PATTERN)
+      .map((part, idx) => (idx % 2 === 1 ? part : breakTextIntoSections(part)))
+      .join('');
   }
   return definition;
+}
+
+function breakTextIntoSections(text: string): string {
+  text = text.replace(
+    /([^-0-9(])([(]?[1-9][0-9]?[\.)] ?)([^0-9])/mg,
+    '$1\n$2 $3'
+  );
+  text = text.replace(
+    /^([(]?[1-9][0-9]?[\.)] ?)([^0-9])/mg,
+    '$1 $2'
+  );
+  return text;
 }
 
 function addAudioLinks(definition: string, currentDict: DictEntry): string {

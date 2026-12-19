@@ -271,7 +271,7 @@ export const GROUPED_DICTLIST: GroupedDictListType = {
     about: '84000 Glossary|English terms from the Glossary of the 84000 translation project. http://www.84000.co/',
     public: true,
     abbreviations: '84000',
-    highlight: '(&lt;[^ ]*&gt;)',
+    highlight: '(&lt;[a-zA-Z, ]*&gt;)',
     listCredits: true,
     language: ["tib", "<->", "en"]
   },
@@ -279,7 +279,7 @@ export const GROUPED_DICTLIST: GroupedDictListType = {
     label: '84000 Glossary-Definitions',
     about: 'English definitions from the Glossary of the 84000 translation project. http://www.84000.co/',
     abbreviations: '84000',
-    highlight: '(&lt;[^ ]*&gt;)',
+    highlight: '(&lt;[a-zA-Z, ]*&gt;)',
     public: true,
     language: ["tib", "<->", "en"]
   },
@@ -486,7 +486,7 @@ export const GROUPED_DICTLIST: GroupedDictListType = {
     label: '84000 Tibetan Synonyms',
     about: 'Synonymous Tibetan terms from the Glossary of the 84000 translation project. http://www.84000.co/',
     abbreviations: '84000',
-    highlight: '(&lt;[^ ]*&gt;)',
+    highlight: '(&lt;[a-zA-Z, ]*&gt;)',
     public: true,
     language: ["tib"]
   },
@@ -616,7 +616,7 @@ export const GROUPED_DICTLIST: GroupedDictListType = {
     label: '84000 Glossary, Sans&shy;krit',
     about: 'Sanskrit terms from the Glossary of the 84000 translation project. http://www.84000.co/',
     abbreviations: '84000',
-    highlight: '(&lt;[^ ]*&gt;)',
+    highlight: '(&lt;[a-zA-Z, ]*&gt;)',
     public: true,
     language: ["tib", "<->", "skt"]
   },
